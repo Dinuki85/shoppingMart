@@ -75,10 +75,10 @@ export const getUser = (jwt) => async (dispatch) => {
 };
 
 
-export const addToFavouriter = (jwt,shopId) => async (dispatch) => {
+export const addToFavourite = (jwt,shopId) => async (dispatch) => {
   dispatch({ type: ADD_TO_FAVORITE_REQUEST });
   try {
-    const { data } = await api.put(`/auth/resturants/${shopId}/add-favorite`,{}, {
+    const { data } = await api.put(`shop/addFavourite/${shopId}`,{}, {
       headers: {
         Authorization: `Bearer ${jwt}`
       },

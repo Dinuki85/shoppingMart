@@ -2,38 +2,61 @@ import { Card, Chip, IconButton } from '@mui/material'
 import React from 'react'
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { addToFavourite } from '../State/Authentication/Action';
+import { isPresentInFavorites } from '../config/logic';
 
-const ShopCard = ({item}) => {
+const ShopCard = ({ item }) => {
+  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const jwt = localStorage.getItem("jwt")
+  const { auth } = useSelector(store => store)
+
+ const handleAddToFavourite = () => {
+    if (!item?.id) {
+        console.log("Shop ID is missing!", item);
+        return;
+    }
+    dispatch(addToFavourite(jwt, item.id));
+};
+
   return (
     <Card className=' w-[18rem] '>
-       <div classame={`${true? 'cursor-pointer':"cursor-not-allowed"}'relative`}>
-       <img className='w-full h-[10rem] rounded-t-md object-cover'
-       src={item.images[1]} 
-        alt=""/>
+      {/* FIX: classame -> className */}
+      <div className={`${true ? 'cursor-pointer' : "cursor-not-allowed"} relative`}>
 
-        <Chip
-        size = "small"
-        className='absolute top-2 left-2'
-        color={true?"success":"error"}
-        label={true?"open":"closed"}
+        {/* FIX: prevent images[2] crash */}
+        <img
+          className='w-full h-[10rem] rounded-t-md object-cover'
+          src={item.images && item.images[2] ? item.images[2] : ''}
+          alt=""
         />
 
-        
-
+        <div className="relative">
+          <Chip
+            size="small"
+            label={item.open ? "Open" : "Closed"}
+            color={item.open ? "success" : "error"}
+            variant="filled"
+          />
         </div>
-        <div className='justify-between w-full p-4 textPart lg:flex'>
-            <p className='text-lg font-semibold'>{item.name}</p>
-            <p className='text-sm text-gray-500'>{item.description}</p>
-            
-        </div>
+      </div>
 
-        <div>
-            <IconButton>
-                {true?<FavoriteIcon/>:<FavoriteBorderIcon/>}
-            </IconButton>
-        </div>
+      <div className='justify-between w-full p-4 textPart lg:flex'>
+        <p className='text-lg font-semibold'>{item.name}</p>
+        <p className='text-sm text-gray-500'>{item.description}</p>
+      </div>
 
-
+      <div>
+        <IconButton onClick={handleAddToFavourite}>
+          {/* FIX: prevent undefined favorites */}
+          {isPresentInFavorites(auth?.favourites || [], item)
+            ? <FavoriteIcon />
+            : <FavoriteBorderIcon />
+          }
+        </IconButton>
+      </div>
     </Card>
   )
 };
