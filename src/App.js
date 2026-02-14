@@ -15,11 +15,13 @@ import { getUser } from "./components/State/Authentication/Action";
 function App() {
   const dispatch = useDispatch();
   const jwt = localStorage.getItem("jwt");
-  const { auth } = useSelector((store) => store);
+  const auth = useSelector((store) => store);
 
   useEffect(() => {
-    dispatch(getUser(auth.jwt || jwt));
-  }, [auth.jwt]);
+    if (auth?.jwt || jwt) {
+      dispatch(getUser(auth?.jwt || jwt));
+    }
+  }, [auth?.jwt, jwt]);
 
   return (
     <ThemeProvider theme={darkTheme}>

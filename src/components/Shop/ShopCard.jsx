@@ -11,7 +11,7 @@ const ShopCard = ({ item }) => {
   const navigate = useNavigate()
   const dispatch = useDispatch();
   const jwt = localStorage.getItem("jwt")
-  const { auth } = useSelector(store => store)
+  const { auth } = useSelector(store => store.auth)
 
   const handleAddToFavourite = () => {
     if (!item?.id) {
@@ -30,14 +30,17 @@ const ShopCard = ({ item }) => {
   return (
     <Card className=' w-[18rem] '>
       {/* FIX: classame -> className */}
-      <div className={`${true ? 'cursor-pointer' : "cursor-not-allowed"} relative`}>
 
         {/* FIX: prevent images[2] crash */}
-        <img
-          className='w-full h-[10rem] rounded-t-md object-cover'
-          src={item.images && item.images[2] ? item.images[2] : ''}
-          alt=""
-        />
+        <div className={`${true ? 'cursor-pointer' : "cursor-not-allowed"} relative`}>
+
+  {item.images && item.images[2] && (
+    <img
+      className='w-full h-[10rem] rounded-t-md object-cover'
+      src={item.images[2]}
+      alt={item.name}
+    />
+  )}
 
         <div className="relative">
           <Chip

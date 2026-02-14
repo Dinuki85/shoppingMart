@@ -9,62 +9,53 @@ import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 export const Navbar = () => {
-    const handleAvatarClick=()=>{
-        if(auth.user?.role === "ROLE_CUSTOMER"){
+    const navigate = useNavigate()
+    const { user } = useSelector(store => store || {})
+
+    const handleAvatarClick = () => {
+        if (user?.role === "ROLE_CUSTOMER") {
             navigate("/profile")
-        }
-        else{
+        } else {
             navigate("/admin/shop")
         }
     }
-    const {auth} = useSelector(store=>store)
-    const navigate = useNavigate()
+
     return (
         <Box className='flex items-center px-5 sticky top-0 z-50 py-[.8rem] bg-blue-300 lg:px-20 justify-between'>
-
             <div className='flex items-center space-x-5 cursor-pointer lg:mr-10'>
                 <li onClick={()=>navigate("/")} className='font-serif text-2xl font-extrabold logo text-green-950'>
                     DP
                 </li>
-
-
-
             </div>
 
-
-
             <div className='flex items-center space-x-2 lg:space-x-10'>
-                <div className=''>
-                    <IconButton >
+                <div>
+                    <IconButton>
                         <SearchIcon sx={{ fontSize: "1.5rem" }} />
                     </IconButton>
-
                 </div>
-                <div className=''>
-                    {auth.user?<Avatar onClick={handleAvatarClick}sx={{ bgcolor: "black", color: red.A200 }}>{auth.user?.fullName[0].toUpperCase()}</Avatar> :
-                        <IconButton onClick={() => { navigate("/account/login") }}>
+
+                <div>
+                    {user ? (
+                        <Avatar onClick={handleAvatarClick} sx={{ bgcolor: "black", color: red.A200 }}>
+                            {user.fullName?.[0].toUpperCase()}
+                        </Avatar>
+                    ) : (
+                        <IconButton onClick={() => navigate("/account/login")}>
                             <Person />
                         </IconButton>
-                    }
+                    )}
                 </div>
 
-                <div className=''>
-                    <IconButton >
+                <div>
+                    <IconButton>
                         <Badge color="primary" badgeContent={1}>
                             <AddShoppingCartIcon sx={{ fontSize: "1.5rem" }} />
                         </Badge>
                     </IconButton>
-
-
-
                 </div>
-
             </div>
-
-
-
         </Box>
-
     );
 }
 

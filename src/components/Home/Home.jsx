@@ -17,10 +17,10 @@ const Home = () => {
   useEffect(() => {
 
     dispatch(getAllShoptAction(jwt));
-  },[]
+  }, []
   );
 
- 
+
   return (
     <div className='pb-10'>
       <section className='relative flex flex-col justify-center banner -z-50 item-center'>
@@ -41,9 +41,12 @@ const Home = () => {
       <section className='px-5 pt-10 lg:px-20'>
         <h1 className='pb-8 text-2xl font-semibold text-gray-400'>Shopping with Handpicked Favorites</h1>
         <div className='flex flex-wrap items-center justify-around gap-5'>
-          {
-            shop.shops.map((item) => <ShopCard item={item}/>)
-          }
+          
+            { shop.shops?.map((item) => (
+              <ShopCard key={item.id} item={item} />
+            ))}
+
+
 
         </div>
       </section>

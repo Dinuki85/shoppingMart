@@ -48,7 +48,7 @@ const ShopDetail = () => {
                     <Grid container spacing={2}>
                         <Grid item xs={12}  >
                             <img className="object-cover w-full h-100"
-                                src="https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg"
+                                src={shop.shops?.images[0]}
                                 alt=""
 
                             />
@@ -60,8 +60,8 @@ const ShopDetail = () => {
                     </Grid>
                 </div>
                 <div className="pt-3 pb-50">
-                    <h1 className='text-4xl font-semibold'>Sri Lanka Best Grocesry Items</h1>
-                    <p className='mt-1 text-gray-500'>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolores laborum voluptas quibusdam laboriosam repudiandae aliquid sed fugit laudantium commodi reprehenderit! Libero cum asperiores velit optio minima dicta, assumenda temporibus voluptate?</p>
+                    <h1 className='text-4xl font-semibold'>{shop.shop?.name}</h1>
+                    <p className='mt-1 text-gray-500'>{shop.shop?.description}</p>
                     <div className='mt-3 space-y-3'>
                         <p className='flex items-center gap-3 text-gray-500'>
                             <LocationOnIcon />
