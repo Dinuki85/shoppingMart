@@ -1,8 +1,11 @@
 import { Divider, FormControl, FormControlLabel, Grid, Radio, RadioGroup, Typography } from '@mui/material'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import MenuCard from './MenuCard';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { getShopById } from '../State/Shop/Action';
 
 const categories = [
     "pizza",
@@ -19,9 +22,24 @@ const foodTypes = [
 const menu =[1,1,1,1,1,1]
 const ShopDetail = () => {
     const [foodType, setFoodType] = useState("all")
+    const navigate = useNavigate()
+      const dispatch = useDispatch();
+      const jwt = localStorage.getItem("jwt")
+      const { auth,shop } = useSelector(store => store)
+
+
+      const {id,city} = useParams();
+      
     const handleFilter = (e) => {
         console.log(e.target.value, e.target.name)
     }
+    console.log("shop",shop)
+    
+    useEffect(()=>{
+        dispatch(getShopById({jwt,shopId : id}))
+    },[])
+
+    
     return (
         <div className='px-5 lg:px-20'>
             <section>
