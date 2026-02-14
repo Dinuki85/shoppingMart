@@ -4,6 +4,7 @@ import MultiItemCarousel from './MultiItemCarousel'
 import ShopCard from '../Shop/ShopCard'
 import { useDispatch, useSelector } from 'react-redux'
 import { getAllShoptAction } from '../State/Shop/Action'
+import { useNavigate } from 'react-router-dom'
 
 const shops = [1, 1, 1,] //Take the dummy array
 const Home = () => {
@@ -11,12 +12,15 @@ const Home = () => {
   const jwt = localStorage.getItem("jwt")
   const { shop } = useSelector(store => store)
 
+  const navigate = useNavigate()
   console.log("shop", shop)
   useEffect(() => {
 
     dispatch(getAllShoptAction(jwt));
   },[]
   );
+
+ 
   return (
     <div className='pb-10'>
       <section className='relative flex flex-col justify-center banner -z-50 item-center'>

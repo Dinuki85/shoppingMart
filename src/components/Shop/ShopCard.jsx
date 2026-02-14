@@ -13,13 +13,19 @@ const ShopCard = ({ item }) => {
   const jwt = localStorage.getItem("jwt")
   const { auth } = useSelector(store => store)
 
- const handleAddToFavourite = () => {
+  const handleAddToFavourite = () => {
     if (!item?.id) {
-        console.log("Shop ID is missing!", item);
-        return;
+      console.log("Shop ID is missing!", item);
+      return;
     }
     dispatch(addToFavourite(jwt, item.id));
-};
+  };
+
+  const handleNavigateToresturant = () => {
+    if (item.open) {
+      navigate(`/shop/${item.address.city}/${item.name}/${item.id}`)
+    }
+  }
 
   return (
     <Card className=' w-[18rem] '>
@@ -44,7 +50,7 @@ const ShopCard = ({ item }) => {
       </div>
 
       <div className='justify-between w-full p-4 textPart lg:flex'>
-        <p className='text-lg font-semibold'>{item.name}</p>
+        <p onClick={handleNavigateToresturant} className='text-lg font-semibold cursor-pointer'>{item.name}</p>
         <p className='text-sm text-gray-500'>{item.description}</p>
       </div>
 
