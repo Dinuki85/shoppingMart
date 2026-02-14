@@ -18,10 +18,10 @@ function App() {
   const auth = useSelector((store) => store);
 
   useEffect(() => {
-    if (auth?.jwt || jwt) {
-      dispatch(getUser(auth?.jwt || jwt));
+    if (auth.jwt || jwt) {
+      dispatch(getUser(auth.jwt || jwt));
     }
-  }, [auth?.jwt, jwt]);
+  }, [auth.jwt, jwt]);
 
   return (
     <ThemeProvider theme={darkTheme}>
