@@ -51,6 +51,7 @@ export const RegisterForm = () => {
                         as={TextField}
                         name="password"
                         label="password"
+                        
                         fullWidth
                         variant="outlined"
                         margin="normal"
