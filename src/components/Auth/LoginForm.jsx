@@ -33,6 +33,7 @@ export const LoginForm = () => {
             as={TextField}
             name="email"
             label="email"
+            
             fullWidth
             variant="outlined"
             margin="normal"
@@ -42,6 +43,7 @@ export const LoginForm = () => {
             as={TextField}
             name="password"
             label="password"
+            type= "password"
             fullWidth
             variant="outlined"
             margin="normal"
